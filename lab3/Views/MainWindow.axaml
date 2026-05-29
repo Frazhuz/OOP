@@ -1,0 +1,73 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Lab3AsyncFiles.Views.MainWindow"
+        Title="Лабораторная работа 3 - асинхронная обработка файлов"
+        Width="900"
+        Height="650"
+        MinWidth="760"
+        MinHeight="560">
+  <Grid RowDefinitions="Auto,Auto,*,Auto" ColumnDefinitions="*" Margin="18" RowSpacing="14">
+    <TextBlock Grid.Row="0"
+               Text="Генератор и поиск error по TXT-файлам"
+               FontSize="24"
+               FontWeight="SemiBold" />
+
+    <Border Grid.Row="1" BorderBrush="#D0D7DE" BorderThickness="1" CornerRadius="6" Padding="14">
+      <Grid ColumnDefinitions="*,150,150,150" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="10">
+        <StackPanel Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="4" Spacing="4">
+          <TextBlock Text="Папка для файлов" />
+          <TextBox Text="{Binding Folder, Mode=TwoWay}" IsEnabled="{Binding CanEdit}" Watermark="Например: C:\Study\OOP\lab3\GeneratedFiles" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="0" Grid.Row="1" Spacing="4">
+          <TextBlock Text="Слово для поиска" />
+          <TextBox Text="{Binding SearchText, Mode=TwoWay}" IsEnabled="{Binding CanEdit}" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Grid.Row="1" Spacing="4">
+          <TextBlock Text="Файлов" />
+          <NumericUpDown Minimum="1" Maximum="1000" Value="{Binding FileCount, Mode=TwoWay}" IsEnabled="{Binding CanEdit}" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="2" Grid.Row="1" Spacing="4">
+          <TextBlock Text="Строк в файле" />
+          <NumericUpDown Minimum="1" Maximum="10000" Value="{Binding LinesPerFile, Mode=TwoWay}" IsEnabled="{Binding CanEdit}" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="3" Grid.Row="1" Spacing="4">
+          <TextBlock Text="Слов в строке" />
+          <NumericUpDown Minimum="1" Maximum="100" Value="{Binding WordsPerLine, Mode=TwoWay}" IsEnabled="{Binding CanEdit}" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="0" Grid.Row="2" Grid.ColumnSpan="4" Orientation="Horizontal" Spacing="10">
+          <Button Content="Создать и проверить" Command="{Binding StartCommand}" MinWidth="150" />
+          <Button Content="Проверить TXT" Command="{Binding SearchCommand}" MinWidth="120" />
+          <Button Content="Отменить" Command="{Binding CancelCommand}" IsEnabled="{Binding CanCancel}" MinWidth="120" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="12">
+      <Grid RowDefinitions="Auto,*" RowSpacing="8">
+        <TextBlock Text="Список совпадений" FontWeight="SemiBold" />
+        <ListBox Grid.Row="1" ItemsSource="{Binding Matches}" />
+      </Grid>
+
+      <Grid Grid.Column="1" RowDefinitions="Auto,*" RowSpacing="8">
+        <TextBlock Text="Журнал выполнения" FontWeight="SemiBold" />
+        <TextBox Grid.Row="1"
+                 AcceptsReturn="True"
+                 IsReadOnly="True"
+                 Text="{Binding Log}"
+                 TextWrapping="Wrap"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto"
+                 ScrollViewer.HorizontalScrollBarVisibility="Auto" />
+      </Grid>
+    </Grid>
+
+    <Grid Grid.Row="3" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+      <ProgressBar Minimum="0" Maximum="{Binding ProgressMaximum}" Value="{Binding ProgressValue}" Height="18" />
+      <TextBlock Grid.Column="1" Text="{Binding Status}" VerticalAlignment="Center" MinWidth="150" />
+    </Grid>
+  </Grid>
+</Window>

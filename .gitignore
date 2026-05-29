@@ -1,0 +1,16 @@
+bin/
+obj/
+.vs/
+
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+~$*.docx
+*.tmp
+*.zip
+
+TestResults/
+*.nupkg
+*.snupkg

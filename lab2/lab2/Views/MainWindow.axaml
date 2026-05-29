@@ -1,0 +1,71 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:lab2.ViewModels"
+        x:Class="lab2.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Лабораторная 2: сепия"
+        Width="900"
+        Height="650"
+        MinWidth="760"
+        MinHeight="540">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Grid RowDefinitions="Auto,*" Margin="24" RowSpacing="18">
+        <StackPanel Spacing="12">
+            <TextBlock Text="Многопоточная обработка изображений"
+                       FontSize="24"
+                       FontWeight="SemiBold"/>
+            <TextBlock Text="Фильтр сепии выполняется в однопоточном режиме и через Parallel, после чего выводится сравнение времени."
+                       Foreground="{DynamicResource TextControlPlaceholderForeground}"
+                       TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1" ColumnDefinitions="300,*" ColumnSpacing="20">
+            <Border BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="18">
+                <StackPanel Spacing="18">
+                    <Button Content="Выбрать изображение"
+                            Command="{Binding LoadImageCommand}"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"/>
+
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Выбранный файл"
+                                   FontWeight="SemiBold"/>
+                        <TextBlock Text="{Binding SelectedFileName}"
+                                   TextWrapping="Wrap"
+                                   Foreground="{DynamicResource TextControlPlaceholderForeground}"/>
+                    </StackPanel>
+
+                    <Button Content="Применить сепию"
+                            Command="{Binding ApplyFilterCommand}"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"/>
+
+                    <ProgressBar IsIndeterminate="{Binding IsProcessing}"
+                                 IsVisible="{Binding IsProcessing}"
+                                 Height="4"/>
+
+                    <TextBlock Text="{Binding ExecutionTime}"
+                               TextWrapping="Wrap"
+                               FontWeight="SemiBold"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1"
+                    BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
+                <Image Source="{Binding DisplayImage}"
+                       Stretch="Uniform"
+                       Margin="16"/>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

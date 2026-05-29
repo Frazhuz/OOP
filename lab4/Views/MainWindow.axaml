@@ -1,0 +1,213 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:LibrarySystem.ViewModels"
+        xmlns:models="using:LibrarySystem.Models"
+        xmlns:services="using:LibrarySystem.Services"
+        x:Class="LibrarySystem.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Лабораторная работа 4 - Научные работы"
+        Width="1180"
+        Height="760"
+        MinWidth="980"
+        MinHeight="650">
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Background="#263238" Padding="18,14">
+      <TextBlock Text="Информационная система учета научных работ"
+                 Foreground="White"
+                 FontSize="22"
+                 FontWeight="SemiBold" />
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Background="#ECEFF1" Padding="12,8">
+      <TextBlock Text="{Binding StatusMessage}" />
+    </Border>
+
+    <Grid Margin="16" ColumnDefinitions="2*,3*" RowDefinitions="*" ColumnSpacing="18">
+      <Grid Grid.Column="0" RowDefinitions="Auto,Auto,*,Auto" RowSpacing="12">
+        <TextBlock Text="Каталог научных работ" FontSize="18" FontWeight="SemiBold" />
+
+        <StackPanel Grid.Row="1" Spacing="8">
+          <TextBox Watermark="Поиск по названию, ученому, организации, области или DOI"
+                   Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+            <ComboBox Grid.Column="0"
+                      PlaceholderText="Все ученые"
+                      ItemsSource="{Binding Scientists}"
+                      SelectedItem="{Binding FilterScientist, Mode=TwoWay}" />
+            <ComboBox Grid.Column="1"
+                      PlaceholderText="Все области"
+                      ItemsSource="{Binding Fields}"
+                      SelectedItem="{Binding FilterField, Mode=TwoWay}" />
+          </Grid>
+
+          <Button Content="Сбросить фильтры"
+                  HorizontalAlignment="Stretch"
+                  Command="{Binding ResetFiltersCommand}" />
+        </StackPanel>
+
+        <ListBox Grid.Row="2"
+                 ItemsSource="{Binding Papers}"
+                 SelectedItem="{Binding SelectedPaper, Mode=TwoWay}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="models:ResearchPaper">
+              <StackPanel Margin="2,6" Spacing="3">
+                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                <TextBlock Text="{Binding Scientist.FullName}" />
+                <TextBlock Text="{Binding Field.Name}" Foreground="#546E7A" />
+                <TextBlock Text="{Binding CitationCount, StringFormat='Цитирований: {0}'}" Foreground="#455A64" />
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Grid.Row="3" Spacing="6">
+          <TextBlock Text="Проекция данных" FontWeight="SemiBold" />
+          <ItemsControl ItemsSource="{Binding PaperSummaries}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="services:ResearchPaperSummary">
+                <TextBlock TextWrapping="Wrap">
+                  <Run Text="{Binding Title}" />
+                  <Run Text=" - " />
+                  <Run Text="{Binding ScientistName}" />
+                  <Run Text=", " />
+                  <Run Text="{Binding FieldName}" />
+                  <Run Text=", " />
+                  <Run Text="{Binding PublicationYear}" />
+                </TextBlock>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Grid>
+
+      <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto" RowSpacing="12">
+        <TextBlock Text="{Binding FormTitle}"
+                   FontSize="18"
+                   FontWeight="SemiBold" />
+
+        <ScrollViewer Grid.Row="1">
+          <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Название" />
+              <TextBox Watermark="Например: Вычислимость и формальные алгоритмы"
+                       Text="{Binding Title, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="1" Spacing="4">
+              <TextBlock Text="Ученый" />
+              <ComboBox PlaceholderText="Выберите ученого"
+                        ItemsSource="{Binding Scientists}"
+                        SelectedItem="{Binding SelectedScientist, Mode=TwoWay}" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="2" Spacing="4">
+              <TextBlock Text="Область науки" />
+              <ComboBox PlaceholderText="Выберите область"
+                        ItemsSource="{Binding Fields}"
+                        SelectedItem="{Binding SelectedField, Mode=TwoWay}" />
+            </StackPanel>
+
+            <Grid Grid.Row="3" ColumnDefinitions="*,*" ColumnSpacing="10">
+              <StackPanel Spacing="4">
+                <TextBlock Text="Год публикации" />
+                <TextBox Watermark="2024"
+                         Text="{Binding PublicationYear, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              </StackPanel>
+
+              <StackPanel Grid.Column="1" Spacing="4">
+                <TextBlock Text="Цитирований" />
+                <TextBox Watermark="25"
+                         Text="{Binding CitationCount, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              </StackPanel>
+            </Grid>
+
+            <StackPanel Grid.Row="4" Spacing="4">
+              <TextBlock Text="DOI" />
+              <TextBox Watermark="10.1000/example.2024.001"
+                       Text="{Binding Doi, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+
+            <Border Grid.Row="5" BorderBrush="#CFD8DC" BorderThickness="0,1,0,0" Margin="0,8,0,0" />
+
+            <StackPanel Grid.Row="6" Spacing="8">
+              <TextBlock Text="Справочники" FontWeight="SemiBold" />
+              <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                <StackPanel Spacing="6">
+                  <TextBlock Text="Новый ученый" />
+                  <TextBox Watermark="ФИО"
+                           Text="{Binding NewScientistFullName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBox Watermark="Организация"
+                           Text="{Binding NewScientistOrganization, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                  <Button Content="Добавить ученого"
+                          HorizontalAlignment="Stretch"
+                          Command="{Binding AddScientistCommand}" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Spacing="6">
+                  <TextBlock Text="Новая область науки" />
+                  <TextBox Watermark="Например: Биология"
+                           Text="{Binding NewFieldName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                  <Button Content="Добавить область"
+                          HorizontalAlignment="Stretch"
+                          Command="{Binding AddFieldCommand}" />
+                </StackPanel>
+              </Grid>
+            </StackPanel>
+
+            <TextBlock Grid.Row="7"
+                       Foreground="#B71C1C"
+                       Text="{Binding ValidationMessage}"
+                       TextWrapping="Wrap" />
+
+            <Border Grid.Row="8" BorderBrush="#CFD8DC" BorderThickness="0,1,0,0" Margin="0,8,0,0" />
+
+            <Grid Grid.Row="9" ColumnDefinitions="*,*" ColumnSpacing="16">
+              <StackPanel Spacing="8">
+                <TextBlock Text="Карточка выбранной работы" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding SelectedPaperDetails}" TextWrapping="Wrap" />
+              </StackPanel>
+
+              <StackPanel Grid.Column="1" Spacing="8">
+                <TextBlock Text="Группировка и агрегация по областям" FontWeight="SemiBold" />
+                <ItemsControl ItemsSource="{Binding FieldStatistics}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="services:FieldStatistics">
+                      <Border BorderBrush="#CFD8DC" BorderThickness="0,0,0,1" Padding="0,5">
+                        <TextBlock TextWrapping="Wrap">
+                          <Run Text="{Binding FieldName}" />
+                          <Run Text=": работ - " />
+                          <Run Text="{Binding PaperCount}" />
+                          <Run Text=", цитирований - " />
+                          <Run Text="{Binding TotalCitations}" />
+                          <Run Text=", среднее - " />
+                          <Run Text="{Binding AverageCitations, StringFormat='{}{0:F1}'}" />
+                          <Run Text=", последний год - " />
+                          <Run Text="{Binding LatestPublicationYear}" />
+                        </TextBlock>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Grid>
+          </Grid>
+        </ScrollViewer>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,*,*" ColumnSpacing="8">
+          <Button Content="{Binding SaveButtonText}"
+                  HorizontalAlignment="Stretch"
+                  Command="{Binding SaveCommand}" />
+          <Button Grid.Column="1"
+                  Content="Новая запись"
+                  HorizontalAlignment="Stretch"
+                  Command="{Binding NewCommand}" />
+          <Button Grid.Column="2"
+                  Content="Удалить"
+                  HorizontalAlignment="Stretch"
+                  Command="{Binding DeleteCommand}" />
+        </Grid>
+      </Grid>
+    </Grid>
+  </DockPanel>
+</Window>
